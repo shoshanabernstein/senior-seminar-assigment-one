@@ -8,7 +8,7 @@ client = InferenceClient(
     api_key=HF_TOKEN
 )
 
-# 👇 This is the function Gradio will call
+
 def chat(user_message, history):
     completion = client.chat.completions.create(
         model="deepseek-ai/DeepSeek-V4-Pro:featherless-ai",
@@ -20,7 +20,7 @@ def chat(user_message, history):
     return completion.choices[0].message["content"]
 
 
-# 👇 Gradio UI
+
 demo = gr.ChatInterface(
     fn=chat,
     title="Chatbot"
